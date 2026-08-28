@@ -1,0 +1,87 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/session-start/welcome.py"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/pre-tool-use/context-recovery.py"
+          },
+          {
+            "type": "command",
+            "command": "python .claude/hooks/pre-tool-use/rlm-context-monitor.py"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/thesis/pre-stage.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/skills/thesis-orchestrator/scripts/gra_validator.py hook"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/post-tool-use/thesis-workflow-automation.py"
+          },
+          {
+            "type": "command",
+            "command": "python .claude/hooks/post-tool-use/gate-automation.py"
+          },
+          {
+            "type": "command",
+            "command": "python .claude/hooks/post-tool-use/cross-wave-validator.py"
+          },
+          {
+            "type": "command",
+            "command": "python .claude/hooks/post-tool-use/retry-enforcer.py"
+          },
+          {
+            "type": "command",
+            "command": "python .claude/hooks/post-tool-use/word-export-trigger.py"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/thesis/post-stage.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/thesis/hitl-checkpoint.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/skills/thesis-orchestrator/scripts/gra_validator.py hook"
+          }
+        ]
+      }
+    ]
+  },
+  "_comment": "v5.2 (2026-08-25): Hooks ENABLED. All 11 hook commands live-tested with realistic stdin-JSON payloads (all exit 0, ~0.13s each — no timeout risk; Claude Code default hook timeout is 60s). Protocol: each hook reads ONE JSON payload from stdin (tool_name, tool_input, tool_response, cwd, ...), exits 0 to allow/continue, exits 2 (stderr fed back to Claude) or prints {\"decision\":\"block\",\"reason\":\"...\"} to block, never prompts interactively. Commands use 'python' (Anaconda), NOT 'python3' (broken MS Store shim on this machine); 'bash' = Git Bash. Each Python hook supports --self-test. Covered by 43 integration tests (tests/integration/test_hooks_protocol.py) + 13 shell-hook tests. Note: hooks config is snapshotted at session start — changes here apply from the NEXT Claude Code session. To disable temporarily, rename 'hooks' to '_disabled_hooks_reference'."
+}

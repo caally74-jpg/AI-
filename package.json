@@ -1,0 +1,11 @@
+{
+  "name": "dissertation-system",
+  "version": "5.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "docx": "^9.5.1"
+  }
+}

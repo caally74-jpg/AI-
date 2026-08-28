@@ -1,0 +1,29 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Backup files
+*.backup
+*.old
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Project-specific
+_archive/
+thesis-output/*/
+firebase-debug.log
+coding-resource/*.pdf
+user-resource/uploaded-papers/*.pdf
+user-resource/proposal/*.pdf
+thesis-output/.current-working-dir.txt

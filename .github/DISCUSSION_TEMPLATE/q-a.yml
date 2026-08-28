@@ -1,0 +1,61 @@
+title: "[질문] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        질문 전에 같은 문제가 이미 올라와 있는지 먼저 검색해 주세요.
+        에러 메시지는 요약하지 말고 **원문 그대로** 붙여넣어 주세요.
+  - type: dropdown
+    id: problem-type
+    attributes:
+      label: 문제 유형
+      options:
+        - 설치·환경 설정
+        - 워크플로우 실행 오류
+        - 진행 방법을 모르겠어요
+        - 결과물 관련 (내보내기·품질 점수 등)
+        - 기타
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: 운영체제
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: stage
+    attributes:
+      label: 진행 단계
+      description: 어느 단계에서 발생했나요?
+      placeholder: "예: 설치 중 / Phase 1 Wave 2 / 논문 내보내기"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 무엇을 했고, 무슨 일이 일어났나요?
+      description: 입력한 명령이나 말, 기대한 결과, 실제 결과를 순서대로 적어주세요.
+      placeholder: |
+        1. "시작하자"를 입력했습니다.
+        2. 모드 선택에서 "학습모드"를 선택했습니다.
+        3. 그런데 ...
+    validations:
+      required: true
+  - type: textarea
+    id: error-message
+    attributes:
+      label: 에러 메시지 (있는 경우)
+      description: 화면에 표시된 에러를 원문 그대로 붙여넣어 주세요.
+      render: text
+  - type: textarea
+    id: check-setup
+    attributes:
+      label: 설치 점검 결과 (설치·환경 문제인 경우)
+      description: "`python scripts/check_setup.py` 실행 결과를 붙여넣어 주세요."
+      render: text
